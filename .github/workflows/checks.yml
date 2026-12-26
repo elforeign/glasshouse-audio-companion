@@ -1,0 +1,40 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Overlay and package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install locked test tools
+        run: |
+          npm ci --ignore-scripts
+          ./node_modules/.bin/playwright-core install --with-deps chromium
+      - name: Exercise the overlay against simulated TV responses
+        run: npm test
+      - name: Build and verify locally on the runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/webos" --no-audit --no-fund --ignore-scripts @webos-tools/cli@3.2.6
+          export ARES_PACKAGE="$RUNNER_TEMP/webos/node_modules/@webos-tools/cli/bin/ares-package.js"
+          npm run build
+          python3 -B test/package_test.py
+          (cd dist && sha256sum -c SHA256SUMS)
+          cp dist/SHA256SUMS "$RUNNER_TEMP/first-build.sha256"
+          npm run build
+          (cd dist && sha256sum -c "$RUNNER_TEMP/first-build.sha256")

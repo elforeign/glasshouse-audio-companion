@@ -1,0 +1,17 @@
+{
+  "id": "com.tvweb.addon.audio-companion-tv",
+  "title": "Audio Companion TV",
+  "version": "0.1.0",
+  "vendor": "Audio Companion contributors",
+  "type": "web",
+  "main": "index.html",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "requiredACG": [],
+  "defaultWindowType": "overlay",
+  "transparent": true,
+  "noSplashOnLaunch": true,
+  "spinnerOnLaunch": false
+}

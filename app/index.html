@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; connect-src http://localhost:8080/api/audio/now http://localhost:8080/api/signal http://localhost:8080/api/addons/settings">
+<title>Audio Companion TV</title>
+<!-- style -->
+</head><body>
+<main id="card" hidden>
+  <header><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="brand">Audio Companion TV</span><span id="state" role="status"></span>
+  </header>
+  <section class="headline">
+    <h1 id="codec"></h1>
+    <div id="facts"></div>
+  </section>
+  <section id="compact">
+    <div id="destination" class="clip"></div><button id="open" data-text="details"></button>
+  </section>
+  <section id="expanded" hidden>
+    <nav><button id="signal" data-text="signal"></button><button id="compare" data-text="compare"></button><button id="tracks" data-text="tracks"></button></nav>
+    <div id="readings">
+      <dl>
+        <div><dt data-text="input"></dt><dd id="input"></dd></div>
+        <div><dt data-text="route"></dt><dd id="route"></dd></div>
+        <div><dt data-text="connection"></dt><dd id="connection"></dd></div>
+        <div><dt data-text="transmit"></dt><dd id="transmit"></dd></div>
+      </dl>
+    </div>
+    <div id="comparison" hidden>
+      <table><thead><tr><th data-text="field"></th><th data-text="pinned"></th><th data-text="latest"></th></tr></thead>
+        <tbody id="metrics"></tbody></table>
+      <button id="pin" data-text="pin"></button>
+    </div>
+    <div id="guidance" hidden>
+      <div data-text="expected" class="prompt"></div>
+      <div class="choices"><button id="dts51">DTS 5.1</button><button id="dts71">DTS 7.1</button><button id="atmos">Atmos</button></div>
+      <h2 id="match"></h2>
+    </div>
+    <p id="hint"></p>
+    <footer><span id="time"></span><button id="reload" data-text="refresh"></button><button id="close" data-text="close"></button></footer>
+  </section>
+</main>
+<!-- script -->
+</body></html>

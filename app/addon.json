@@ -1,0 +1,17 @@
+{
+  "api": 2,
+  "actions": [
+    {"id": "signal", "label": {"en": "Audio signal", "es": "Señal de audio"}},
+    {"id": "compare", "label": {"en": "Compare readings", "es": "Comparar lecturas"}},
+    {"id": "tracks", "label": {"en": "Check a soundtrack", "es": "Comprobar una pista"}}
+  ],
+  "settings": [
+    {"key":"corner", "type":"select", "label":{"en":"Overlay position","es":"Posición del panel"}, "default":"right",
+     "options":[{"value":"right","label":{"en":"Top right","es":"Arriba a la derecha"}},{"value":"left","label":{"en":"Top left","es":"Arriba a la izquierda"}}]},
+    {"key":"seconds", "type":"select", "label":{"en":"Show the compact card for","es":"Mostrar la tarjeta durante"}, "default":"15",
+     "options":[{"value":"8","label":"8 s"},{"value":"15","label":"15 s"},{"value":"30","label":"30 s"}]},
+    {"key":"refresh", "type":"toggle", "label":{"en":"Refresh automatically while open","es":"Actualizar mientras el panel esté abierto"}, "default":true},
+    {"key":"language", "type":"select", "label":{"en":"Language","es":"Idioma"}, "default":"auto",
+     "options":[{"value":"auto","label":{"en":"Automatic","es":"Automático"}},{"value":"en","label":"English"},{"value":"es","label":"Español"}]}
+  ]
+}
