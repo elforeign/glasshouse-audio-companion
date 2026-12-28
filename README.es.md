@@ -6,7 +6,7 @@
 
 **¿Qué señal recibe el televisor cuando cambias de pista de audio?** Abre este panel de Glasshouse durante la reproducción, fija una lectura y compárala con la siguiente. Los datos proceden del televisor. Para confirmar qué señal llegó a la barra de sonido, consulta la entrada de audio en la aplicación del fabricante.
 
-Usa Glasshouse 0.197.0 o posterior con la [corrección de ARC](https://github.com/rorygallagher2024/glasshouse/pull/2699), el nivel 2 o superior de la API y el puerto predeterminado 8080. Algunos televisores y aplicaciones solo indican la salida. Si el mensaje inicial permanece en pantalla, pulsa **OK** una vez.
+Usa Glasshouse **0.198.0 o posterior**, el nivel 2 o superior de la API y el puerto 8080. En la versión 0.197.0, consultar los datos de audio puede interrumpir brevemente la reproducción en Dolby Digital Plus. Algunos televisores y aplicaciones solo indican la salida. Si el mensaje inicial permanece en pantalla, pulsa **OK** una vez.
 
 ![Comparación de dos señales simuladas](examples/compare.png)
 

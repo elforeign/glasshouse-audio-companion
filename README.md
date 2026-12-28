@@ -10,7 +10,7 @@
 
 ## Using the overlay
 
-Use Glasshouse 0.197.0 or later with the [ARC fix](https://github.com/rorygallagher2024/glasshouse/pull/2699), add-on API level 2 or later and the default port 8080. Some apps and TV models report only the output. If the startup label stays on screen, press **OK** once.
+Use Glasshouse **0.198.0 or later**, add-on API level 2 or later and port 8080. In 0.197.0, reading audio details can briefly interrupt Dolby Digital Plus playback. Some apps and TV models report only the output. If the startup label stays on screen, press **OK** once.
 
 After installation, open **Audio Companion TV** from **Apps → Add-ons** or assign it to a free shortcut in Glasshouse. Press **OK** on the small card for details. On the tab row, use **Left** and **Right** to change views. Use **Down** to reach the buttons and **OK** to select one. **Back** closes the overlay. The pointer and keyboard work too.
 
