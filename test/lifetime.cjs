@@ -89,6 +89,7 @@ async function test() {
   await start('signal');
   await tick(6000);
   assert.equal((await state()).closed,5);
+  assert.equal(await page.locator('#opening').isVisible(),false);
   assert.equal((await state()).requests,before);
   await change({hidden:false,block:true,opts:{refresh:true}});
   await start('tracks');
@@ -117,6 +118,19 @@ async function test() {
   assert.deepEqual(await state(),end);
   assert.ok(end.values.every(([method,url,timeout])=>method==='GET'&&url.startsWith('http://localhost:8080/api/')&&timeout>0&&timeout<=3500));
   assert.deepEqual(errors,[]);
+  await page.evaluate(()=>{window.PalmSystem.identifier='com.tvweb.addon.audio-companion-tv';document.hasFocus=()=>true;});
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('webOSRelaunch',{detail:{sourceChange:{hdmi:1}}})));
+  await tick(6000);
+  assert.equal((await state()).requests,end.requests);
+  await start('signal');
+  await tick(400);
+  assert.equal((await state()).hidden,false);
+  assert.equal((await state()).audio,end.audio+1);
+  await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
+  const blurred=await state();
+  assert.equal(blurred.hidden,true);
+  await tick(60000);
+  assert.deepEqual(await state(),blurred);
   console.log('PASS  simulated 8, 15 and 30 s deadlines, 60 s details idle, manual refresh, 5 s polling, hidden start, timeouts, retry backoff, recovery, cancellation and silence after close.');
 }
 test().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();});

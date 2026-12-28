@@ -1,12 +1,12 @@
 # Audio Companion TV
 
-**Versión preliminar · Aún no hay una publicación oficial.** La primera versión se publicará tras comprobar la reproducción en un LG C9. Las capturas muestran datos simulados.
+**[Versión 0.1.0](https://github.com/elforeign/glasshouse-audio-companion/releases/tag/v0.1.0)** · Probada en un LG C9 con Glasshouse 0.197.0 durante la reproducción de YouTube. Las capturas muestran datos simulados.
 
 [English](README.md) · [Compilación y pruebas](BUILDING.md) · [Propuesta para el catálogo](https://github.com/rorygallagher2024/glasshouse-catalog/issues/59)
 
 **¿Qué señal recibe el televisor cuando cambias de pista de audio?** Abre este panel de Glasshouse durante la reproducción, fija una lectura y compárala con la siguiente. Los datos proceden del televisor. Para confirmar qué señal llegó a la barra de sonido, consulta la entrada de audio en la aplicación del fabricante.
 
-Esta versión está en preparación para el catálogo. Recomendamos una versión de [Glasshouse](https://github.com/rorygallagher2024/glasshouse) que incluya la [corrección de ARC](https://github.com/rorygallagher2024/glasshouse/pull/2699). El complemento requiere el nivel 2 de la API y el puerto predeterminado 8080. Algunos televisores y aplicaciones solo indican la salida.
+Usa Glasshouse 0.197.0 o posterior con la [corrección de ARC](https://github.com/rorygallagher2024/glasshouse/pull/2699), el nivel 2 o superior de la API y el puerto predeterminado 8080. Algunos televisores y aplicaciones solo indican la salida. Si el mensaje inicial permanece en pantalla, pulsa **OK** una vez.
 
 ![Comparación de dos señales simuladas](examples/compare.png)
 

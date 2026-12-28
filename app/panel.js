@@ -12,7 +12,20 @@
   function el(id) { return document.getElementById(id); }
   function text(id, value) { el(id).textContent = value; }
   function show(id, on) { el(id).hidden = !on; }
-  function hidden() { return document.hidden === true || document.webkitHidden === true; }
+  // Some webOS 4 overlays stay marked hidden even after the user can see
+  // their first frame. Only accept native focus on an interactive TV launch,
+  // or an actual remote OK. Never opt in for background source notifications.
+  var legacy = false, interactive = false;
+  function flagged() { return document.hidden === true || document.webkitHidden === true; }
+  function hidden() { return flagged() && !legacy; }
+  function nativeOverlay() {
+    return !!(window.PalmSystem && (window.PalmSystem.identifier || window.PalmSystem.version ||
+      /Web0S|webOS/i.test(navigator.userAgent)));
+  }
+  function focusedTV() {
+    return interactive && nativeOverlay() &&
+      typeof document.hasFocus === 'function' && document.hasFocus();
+  }
   function visible() { return started && !closed && !hidden(); }
   function get(name, done) {
     var req = new XMLHttpRequest(), session = epoch, finished = false;
@@ -37,6 +50,8 @@
     } catch (ignore) { finish(); }
   }
   function stop() {
+    show("opening", false);
+    legacy = interactive = false;
     epoch++;
     serial++;
     started = false;
@@ -194,6 +209,14 @@
   }
   function key(e) {
     var k = e.keyCode || e.which;
+    if (!started && !closed && interactive && e.isTrusted && window.PalmSystem && flagged() &&
+        [13,27,8,461].indexOf(k) >= 0) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (k !== 13) return close();
+      legacy = true;
+      return begin();
+    }
     if (!visible() || [13,27,8,461,37,38,39,40].indexOf(k) < 0) return;
     e.preventDefault();
     e.stopPropagation();
@@ -218,6 +241,7 @@
     if (closed || started || hidden()) return;
     started = true;
     clearTimeout(watch);
+    show('opening', false);
     show('card', true);
     touch();
     focus(page || 'open');
@@ -239,27 +263,37 @@
       try { params = JSON.parse(window.PalmSystem && window.PalmSystem.launchParams || '{}'); }
       catch (ignore) { params = {}; }
     }
+    interactive = !!params && typeof params === 'object' && !params.sourceChange && !params.preload;
     page = params && tabs.indexOf(params.action) >= 0 ? params.action : '';
     track = 'dts51';
     failures = 0;
     settings = model.settings(null);
     translate();
     draw();
+    // On webOS 4 a fully transparent first frame may never become visible.
+    // Paint a neutral label. Actual readings and polling still require visibility.
+    text('opening', 'Audio Companion TV   ·   OK');
+    show('opening', interactive && hidden());
     startedAt = Date.now();
     // Some webOS 4 overlays start hidden and miss the first visibility event.
     function ready() {
       if (started || closed) return;
+      if (flagged() && Date.now() - startedAt >= 350 && focusedTV()) legacy = true;
       if (!hidden()) return begin();
-      if (Date.now() - startedAt > 5500) return close();
+      if (Date.now() - startedAt > (interactive && nativeOverlay() ? 15000 : 5500)) return close();
       watch = setTimeout(ready, 180);
     }
     ready();
   }
   function changed() {
     if (closed) return;
-    if (hidden() && started) close();
+    if (started && flagged()) close();
+    else if (started) legacy = false;
     else if (!hidden()) begin();
   }
+  window.addEventListener('blur', function (event) {
+    if (event.target === window && legacy && started && !closed) close();
+  });
   document.addEventListener('visibilitychange', changed);
   document.addEventListener('webkitvisibilitychange', changed);
   document.addEventListener('keydown', key, true);

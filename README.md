@@ -1,6 +1,6 @@
 # Audio Companion TV
 
-**Preview · No official release yet.** The first release will follow a playback check on an LG C9. The screenshots below use simulated data.
+**[Version 0.1.0](https://github.com/elforeign/glasshouse-audio-companion/releases/tag/v0.1.0)** · Tested on an LG C9 with Glasshouse 0.197.0 over YouTube. The screenshots use simulated data.
 
 [Español](README.es.md) · [Build and test](BUILDING.md) · [Catalog proposal](https://github.com/rorygallagher2024/glasshouse-catalog/issues/59)
 
@@ -10,7 +10,7 @@
 
 ## Using the overlay
 
-This version is a candidate for catalog review. A compatible release of [Glasshouse](https://github.com/rorygallagher2024/glasshouse) with the [ARC query fix](https://github.com/rorygallagher2024/glasshouse/pull/2699) and the default server port 8080 is recommended. The overlay needs add-on API level 2. Some apps and TV models report only the output.
+Use Glasshouse 0.197.0 or later with the [ARC fix](https://github.com/rorygallagher2024/glasshouse/pull/2699), add-on API level 2 or later and the default port 8080. Some apps and TV models report only the output. If the startup label stays on screen, press **OK** once.
 
 After installation, open **Audio Companion TV** from **Apps → Add-ons** or assign it to a free shortcut in Glasshouse. Press **OK** on the small card for details. On the tab row, use **Left** and **Right** to change views. Use **Down** to reach the buttons and **OK** to select one. **Back** closes the overlay. The pointer and keyboard work too.
 

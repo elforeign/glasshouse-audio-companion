@@ -107,9 +107,12 @@ async function run() {
   await page.waitForTimeout(270);
   assert.equal(readCount(),beforeHidden);
   assert.ok(await hid());
+  assert.equal(await page.locator('#opening').isVisible(),true);
+  assert.equal(await page.locator('#opening').textContent(),'Audio Companion TV   ·   OK');
   opts={refresh:false};
   await page.evaluate(()=>{window.simHidden=false;});
   await wait('codec','PCM');
+  assert.equal(await page.locator('#opening').isVisible(),false);
   assert.equal(readCount(),beforeHidden+1);
   await page.evaluate(()=>{window.simHidden=true;document.dispatchEvent(new Event('webkitvisibilitychange'));});
   assert.ok(await hid());
