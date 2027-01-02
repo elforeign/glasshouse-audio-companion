@@ -81,6 +81,8 @@ def pack(files):
         with tarfile.open(fileobj=gz, mode='w|', format=tarfile.USTAR_FORMAT) as archive:
             for name in sorted(dirs | set(files)):
                 info = tarfile.TarInfo(name)
+                # webOS 5 rejects tar warnings about epoch timestamps. Keep builds deterministic.
+                info.mtime = 1420070400  # 2015-01-01 UTC, as in the catalog's Burn-in check
                 if name in dirs:
                     info.type, info.mode = tarfile.DIRTYPE, 0o755
                     archive.addfile(info)

@@ -49,7 +49,7 @@ class PackageTest(unittest.TestCase):
                 with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
                     for entry in archive:
                         self.assertFalse(entry.pax_headers)
-                        self.assertEqual((entry.uid, entry.gid, entry.mtime), (0, 0, 0))
+                        self.assertEqual((entry.uid, entry.gid, entry.mtime), (0, 0, 1420070400))
                         self.assertEqual((entry.uname, entry.gname), ('', ''))
                         self.assertEqual(entry.mode, 0o755 if entry.isdir() else 0o644)
         self.assertEqual(pos, len(self.blob))

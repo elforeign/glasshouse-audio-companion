@@ -1,7 +1,7 @@
 {
   "name": "audio-companion-tv",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline tests and build tools for an on-demand Glasshouse audio overlay",
   "scripts": {
     "test": "node build.cjs --page-only && node test/model.cjs && node test/lifetime.cjs && node test/remote.cjs",

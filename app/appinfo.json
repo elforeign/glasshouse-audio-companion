@@ -1,7 +1,7 @@
 {
   "id": "com.tvweb.addon.audio-companion-tv",
   "title": "Audio Companion TV",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "vendor": "Audio Companion contributors",
   "type": "web",
   "main": "index.html",

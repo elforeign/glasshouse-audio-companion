@@ -1,5 +1,7 @@
 # Audio Companion TV
 
+[La versión 0.1.1](https://github.com/elforeign/glasshouse-audio-companion/releases/tag/v0.1.1) corrige las fechas del paquete para webOS 5. Las pruebas en el televisor se hicieron con la versión 0.1.0.
+
 **[Versión 0.1.0](https://github.com/elforeign/glasshouse-audio-companion/releases/tag/v0.1.0)** · Probada en un LG C9 con Glasshouse 0.197.0 durante la reproducción de YouTube. Las capturas muestran datos simulados.
 
 [English](README.md) · [Compilación y pruebas](BUILDING.md) · [Propuesta para el catálogo](https://github.com/rorygallagher2024/glasshouse-catalog/issues/59)
